@@ -153,19 +153,21 @@
         function closeModal() { modalOverlay.classList.remove('active'); }
         modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
 
+        // 🚀 SMART M-PESA ORDER FUNCTION
         async function orderMeal() {
             if (!currentMeal) return;
             const price = calculatePrice(currentMeal.idMeal);
             
-            // SMART FORMATTING
-            let phone = prompt("Enter M-Pesa Phone Number (e.g., 0712345678):");
-            if (!phone) return;
+            let input = prompt("Enter M-Pesa Phone Number (e.g., 0712345678):");
+            if (!input) return;
             
-            phone = phone.trim().replace(/\s+/g, '').replace('+', '');
+            // This strips out '+' and spaces, and converts 07... to 2547...
+            let phone = input.replace(/\D/g, '');
             if (phone.startsWith('0')) phone = '254' + phone.substring(1);
+            if (phone.startsWith('7') || phone.startsWith('1')) phone = '254' + phone;
             
             if (!/^254(7|1)\d{8}$/.test(phone)) {
-                alert("Invalid number. Please ensure it is a Safaricom number (e.g., 0712345678).");
+                alert("Invalid number. Please use a valid Safaricom number (e.g., 0712345678).");
                 return;
             }
 
