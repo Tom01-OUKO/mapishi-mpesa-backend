@@ -2,10 +2,14 @@ require('dotenv').config();
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
+const path = require('path'); // ADDED THIS
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+
+// ADDED THIS: Serve the frontend folder
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Health check
 app.get('/', (req, res) => {
@@ -66,7 +70,7 @@ app.post('/api/stkpush', async (req, res) => {
       TransactionType: "CustomerBuyGoodsOnline", // Till = Buy Goods
       Amount: Math.round(amount),                // integer only
       PartyA: phone,
-      PartyB: process.env.TILL_NUMBER,           // TILL NUMBER (Changed!)
+      PartyB: process.env.TILL_NUMBER,           // TILL NUMBER
       PhoneNumber: phone,
       CallBackURL: process.env.CALLBACK_URL,
       AccountReference: "MapishiYetu",
