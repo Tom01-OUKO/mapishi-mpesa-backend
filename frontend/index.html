@@ -168,13 +168,13 @@
             return ingredients;
         }
 
-        function openModal(meal) {
+            function openModal(meal) {
             currentMeal = meal;
             const price = calculatePrice(meal.idMeal);
             document.getElementById('modalImg').src = meal.strMealThumb;
             document.getElementById('modalTitle').innerText = meal.strMeal;
             document.getElementById('modalPrice').innerText = formatKsh(price);
-            
+
             const ingList = document.getElementById('modalIngredients');
             ingList.innerHTML = '';
             getIngredients(meal).forEach(ing => {
@@ -185,7 +185,6 @@
             document.getElementById('modalInstructions').innerText = meal.strInstructions;
             modalOverlay.classList.add('active');
         }
-
         function closeModal() { modalOverlay.classList.remove('active'); }
 
         modalOverlay.addEventListener('click', (e) => {
