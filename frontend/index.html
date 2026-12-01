@@ -197,10 +197,13 @@
             if (!currentMeal) return;
             const price = calculatePrice(currentMeal.idMeal);
             
-            let phone = prompt("Enter M-Pesa Phone Number (e.g., 254708374149):");
+            let phone = prompt("Enter M-Pesa Phone Number (e.g., 254712345678):");
             if (!phone) return;
+            
+            phone = phone.trim().replace(/\s+/g, '');
+            
             if (!phone.startsWith("254")) {
-                alert("Please start the phone number with 254 (e.g., 254708374149)");
+                alert("Please start the phone number with 254 (e.g., 254712345678)");
                 return;
             }
 
@@ -210,14 +213,12 @@
             btn.disabled = true;
 
             try {
-                // ⚠️ IMPORTANT: REPLACE THIS WITH YOUR LIVE RENDER BACKEND URL
                 const BACKEND_URL = "https://mapishi-mpesa-backend.onrender.com/api/stkpush"; 
 
                 const response = await fetch(BACKEND_URL, {
                     method: 'POST',
                     headers: { 
-                        'Content-Type': 'application/json',
-                        'ngrok-skip-browser-warning': 'true' 
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({ phone: phone, amount: price })
                 });
@@ -228,7 +229,7 @@
                     closeModal();
                 } else {
                     console.error(data);
-                    alert("Failed to initiate payment. Check your backend terminal for errors.");
+                    alert("Payment failed: " + (data.details?.errorMessage || data.error || "Unknown error"));
                 }
             } catch (error) {
                 console.error(error);
