@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(cors());
 
 // ADDED THIS: Serve the frontend folder
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(path.join(__dirname, '..')));
 
 // Health check
 app.get('/', (req, res) => {
