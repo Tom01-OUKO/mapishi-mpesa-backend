@@ -60,13 +60,13 @@ app.post('/api/stkpush', async (req, res) => {
     ).toString("base64");
 
     const requestBody = {
-      BusinessShortCode: process.env.BUSINESS_SHORTCODE,
+      BusinessShortCode: process.env.BUSINESS_SHORTCODE, // STORE NUMBER
       Password: password,
       Timestamp: timestamp,
       TransactionType: "CustomerBuyGoodsOnline", // Till = Buy Goods
       Amount: Math.round(amount),                // integer only
       PartyA: phone,
-      PartyB: process.env.BUSINESS_SHORTCODE,
+      PartyB: process.env.TILL_NUMBER,           // TILL NUMBER (Changed!)
       PhoneNumber: phone,
       CallBackURL: process.env.CALLBACK_URL,
       AccountReference: "MapishiYetu",
